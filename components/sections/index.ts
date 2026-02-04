@@ -1,0 +1,9 @@
+export { Hero } from "./hero";
+export { Features } from "./features";
+export { Subscription } from "./subscription";
+export { Stats } from "./stats";
+export { Pricing } from "./pricing";
+export { Reports } from "./reports";
+export { Insights } from "./insights";
+export { DigitalPresence } from "./digital-presence";
+export { CTA } from "./cta";
