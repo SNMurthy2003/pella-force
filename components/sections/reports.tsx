@@ -250,12 +250,12 @@ export function Reports() {
 
       <div className="relative z-10 max-w-[1600px] mx-auto">
         {/* Top Badge */}
-        <div className="mb-10 pl-32">
+        <div className="mb-10 px-4 sm:pl-16 lg:pl-32">
           <ActionableBadge />
         </div>
 
         {/* Heading */}
-        <div className="mb-16 pl-32">
+        <div className="mb-16 px-4 sm:pl-16 lg:pl-32">
           <h2
             style={{
               fontFamily: "var(--font-inter), sans-serif",
@@ -267,7 +267,7 @@ export function Reports() {
             <span
               className="block"
               style={{
-                fontSize: "48px",
+                fontSize: "clamp(24px, 4.5vw, 48px)",
                 color: "#5a5a65",
               }}
             >
@@ -276,7 +276,7 @@ export function Reports() {
             <span
               className="block"
               style={{
-                fontSize: "48px",
+                fontSize: "clamp(24px, 4.5vw, 48px)",
                 color: "#5a5a65",
               }}
             >
@@ -285,7 +285,7 @@ export function Reports() {
             <span
               className="block"
               style={{
-                fontSize: "48px",
+                fontSize: "clamp(24px, 4.5vw, 48px)",
                 color: "#d0d0d5",
               }}
             >
@@ -295,7 +295,7 @@ export function Reports() {
         </div>
 
         {/* Package Cards */}
-        <div className="flex items-center justify-center gap-5 mb-16">
+        <div className="flex flex-wrap items-center justify-center gap-5 mb-16 px-4">
           {PACKAGE_CARDS.map((card, index) => (
             <PackageCardComponent key={index} card={card} />
           ))}

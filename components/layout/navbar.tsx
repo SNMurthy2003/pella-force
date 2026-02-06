@@ -34,7 +34,7 @@ export function Navbar() {
     <header className="relative z-50 px-4 pt-[19px] pb-4 sm:px-[35px]">
       {/* Main navbar container with glass effect */}
       <nav
-        className="relative mx-auto h-[84px] max-w-[1370px] rounded-[50px] px-6 sm:px-10"
+        className="relative mx-auto flex h-[84px] max-w-[1370px] items-center justify-between rounded-[50px] px-6 sm:px-10"
         style={{
           background: "linear-gradient(108.74deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%)",
           backdropFilter: "blur(100px)",
@@ -57,31 +57,25 @@ export function Navbar() {
         {/* Logo - positioned left */}
         <Link
           href="/"
-          className="absolute left-[46px] top-1/2 flex -translate-y-1/2 items-center"
+          className="relative z-10 flex shrink-0 items-center"
         >
           <Image
             src="/logos/Layer_1.png"
             alt="Pella Force"
             width={150}
             height={40}
-            className="h-8 w-auto object-contain brightness-150"
+            className="h-6 w-auto object-contain brightness-150 sm:h-8"
           />
         </Link>
 
-        {/* Desktop Nav - positioned center with exact specs */}
-        <div
-          className="absolute hidden h-[19px] w-[377px] items-center justify-between lg:flex"
-          style={{
-            top: "34px",
-            left: "497px",
-          }}
-        >
+        {/* Desktop Nav - centered */}
+        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-8 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
               className={cn(
-                "h-[19px] transition-colors hover:text-gold",
+                "transition-colors hover:text-gold whitespace-nowrap",
                 item.active ? "text-gold" : "text-white/70"
               )}
               style={{
@@ -98,7 +92,7 @@ export function Navbar() {
         </div>
 
         {/* Right side - WhatsApp and CTA button */}
-        <div className="absolute right-[42px] top-1/2 hidden -translate-y-1/2 items-center gap-3 lg:flex">
+        <div className="relative z-10 hidden items-center gap-3 lg:flex">
           <a
             href="https://wa.me/1234567890"
             target="_blank"
@@ -136,7 +130,7 @@ export function Navbar() {
 
         {/* Mobile menu button */}
         <button
-          className="absolute right-6 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center lg:hidden"
+          className="relative z-10 flex h-10 w-10 items-center justify-center lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? (
@@ -177,18 +171,28 @@ export function Navbar() {
                 {item.name}
               </Link>
             ))}
-            <Link
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="relative mt-2 flex h-[39px] w-[156px] items-center justify-center rounded-[50px] text-sm font-medium text-black"
-              style={{
-                background: "linear-gradient(108.74deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%)",
-                backdropFilter: "blur(100px)",
-                WebkitBackdropFilter: "blur(100px)",
-              }}
-            >
-              Activate the Force
-            </Link>
+            <div className="mt-2 flex items-center gap-3">
+              <a
+                href="https://wa.me/1234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-green-500/50 hover:text-green-500"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+              </a>
+              <Link
+                href="#contact"
+                onClick={() => setMobileOpen(false)}
+                className="relative flex h-[39px] w-[156px] items-center justify-center rounded-[50px] text-sm font-medium text-black"
+                style={{
+                  background: "linear-gradient(108.74deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%)",
+                  backdropFilter: "blur(100px)",
+                  WebkitBackdropFilter: "blur(100px)",
+                }}
+              >
+                Activate the Force
+              </Link>
+            </div>
           </div>
         </div>
       )}

@@ -43,14 +43,12 @@ const features = [
 export function Features() {
   return (
     <section className="relative px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-[1440px] justify-center gap-16">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-8 lg:gap-16">
         {features.map((feature, index) => (
           <div
             key={index}
-            className="relative"
+            className="relative w-[206px] h-[168px] shrink-0"
             style={{
-              width: "206.61px",
-              height: "167.55px",
               borderRadius: "49.15px",
               background: "linear-gradient(108.74deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.07) 100%)",
               backdropFilter: "blur(98.31px)",

@@ -14,17 +14,14 @@ export function Hero() {
       <div className="relative z-10 mx-auto max-w-[1440px]">
         {/* Headline - PREDICT. PROTECT. PERFORM. */}
         <h1
-          className="mx-auto text-center text-white"
+          className="mx-auto max-w-[661px] text-center text-white px-4"
           style={{
-            width: "661px",
-            height: "62px",
             fontFamily: "'Satoshi', sans-serif",
             fontWeight: 500,
-            fontSize: "45.68px",
-            lineHeight: "100%",
+            fontSize: "clamp(24px, 5vw, 45.68px)",
+            lineHeight: "110%",
             letterSpacing: "0%",
             textTransform: "uppercase",
-            whiteSpace: "nowrap",
           }}
         >
           PREDICT. PROTECT. PERFORM.
@@ -32,14 +29,12 @@ export function Hero() {
 
         {/* Subtext */}
         <p
-          className="mx-auto mt-1 text-center text-white"
+          className="mx-auto mt-2 max-w-[818px] text-center text-white px-4 sm:mt-1"
           style={{
-            width: "818px",
-            height: "31px",
             fontFamily: "'Satoshi', sans-serif",
             fontWeight: 500,
-            fontSize: "23px",
-            lineHeight: "100%",
+            fontSize: "clamp(14px, 2.5vw, 23px)",
+            lineHeight: "140%",
             letterSpacing: "0%",
           }}
         >
@@ -48,29 +43,26 @@ export function Hero() {
 
         {/* Dashboard Preview Grid with Badge */}
         <div
-          className="relative mx-auto mt-8"
-          style={{
-            width: "913px",
-            height: "513.5625px",
-          }}
+          className="relative mx-auto mt-8 w-full max-w-[913px]"
+          style={{ aspectRatio: "913 / 513.5625" }}
         >
           {/* Gray Grid Area */}
           <div
-            className="w-full h-full rounded-xl overflow-hidden"
+            className="w-full h-full overflow-hidden"
             style={{
               background: "#D9D9D9",
-              borderRadius: "20px",
+              borderRadius: "clamp(10px, 2vw, 20px)",
             }}
           />
 
           {/* Hero Image - Right Edge */}
           <div
-            className="absolute"
+            className="absolute hidden sm:block"
             style={{
-              top: "-55px",
-              right: "-80px",
-              width: "180px",
-              height: "180px",
+              top: "-30px",
+              right: "-20px",
+              width: "clamp(100px, 18vw, 180px)",
+              height: "clamp(100px, 18vw, 180px)",
               transform: "rotate(-15deg)",
               zIndex: 20,
             }}

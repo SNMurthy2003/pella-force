@@ -188,9 +188,9 @@ export function Insights() {
 
         {/* Language Badge - Glassmorphism Pill */}
         <div
-          className="relative flex items-center justify-center mt-16"
+          className="relative flex items-center justify-center mt-8 sm:mt-16"
           style={{
-            width: "317px",
+            width: "min(317px, 90vw)",
             height: "54px",
             borderRadius: "39.02px",
             background: "linear-gradient(108.74deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%)",
@@ -226,16 +226,16 @@ export function Insights() {
       </div>
 
       {/* Header text */}
-      <div className="relative text-center mx-auto mb-20">
-        <p className="text-[23px] font-light leading-none tracking-normal text-[#878787]">
+      <div className="relative text-center mx-auto mb-12 sm:mb-20 px-4">
+        <p className="text-base sm:text-[23px] font-light leading-relaxed sm:leading-none tracking-normal text-[#878787]">
           Access our insights and analytics in multiple languages
-          <br />
-          for global decision-making.
+          <br className="hidden sm:block" />
+          {" "}for global decision-making.
         </p>
       </div>
 
       {/* Cards grid */}
-      <div className="relative max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="relative max-w-7xl mx-auto grid grid-cols-1 gap-6 px-4 sm:grid-cols-2 md:grid-cols-3 sm:gap-8">
         {CARDS_DATA.map((card, index) => (
           <InsightCard key={index} data={card} />
         ))}

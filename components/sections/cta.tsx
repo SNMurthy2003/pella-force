@@ -7,7 +7,7 @@ export function CTA() {
   const [hoveredBtn, setHoveredBtn] = useState<string | null>(null);
 
   return (
-    <section className="relative w-full flex items-center justify-center py-24 px-6 overflow-hidden min-h-[80vh]">
+    <section className="relative w-full flex items-center justify-center py-16 px-4 sm:py-24 sm:px-6 overflow-hidden min-h-[60vh] sm:min-h-[80vh]">
       {/* Ambient glow effects */}
       <div
         className="absolute pointer-events-none"
@@ -35,7 +35,7 @@ export function CTA() {
           <span
             className="block"
             style={{
-              fontSize: "72px",
+              fontSize: "clamp(36px, 8vw, 72px)",
               color: "#F1F1EF",
             }}
           >
@@ -44,7 +44,7 @@ export function CTA() {
           <span
             className="block"
             style={{
-              fontSize: "72px",
+              fontSize: "clamp(36px, 8vw, 72px)",
               background: "linear-gradient(180deg, #C0C0C0 0%, #1a1a1a 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -57,25 +57,25 @@ export function CTA() {
 
         {/* Subtext */}
         <p
-          className="mx-auto"
+          className="mx-auto px-4"
           style={{
             fontFamily: "'Satoshi', sans-serif",
             fontWeight: 400,
-            fontSize: "20px",
+            fontSize: "clamp(16px, 2.5vw, 20px)",
             lineHeight: "160%",
             color: "#6b6b7b",
             maxWidth: "500px",
-            marginTop: "32px",
-            marginBottom: "56px",
+            marginTop: "24px",
+            marginBottom: "40px",
           }}
         >
-          Your data tells a story. Let's decode it, optimize it, and turn it
+          Your data tells a story. Let&apos;s decode it, optimize it, and turn it
           into measurable growth.
         </p>
 
         {/* Button Group - Pill container */}
         <div
-          className="inline-flex items-center"
+          className="inline-flex flex-col items-stretch sm:flex-row sm:items-center"
           style={{
             borderRadius: "50px",
             border: "1px solid #252530",
@@ -89,23 +89,24 @@ export function CTA() {
           <button
             onMouseEnter={() => setHoveredBtn("force")}
             onMouseLeave={() => setHoveredBtn(null)}
-            className="flex items-center gap-3 transition-all duration-200"
+            className="flex items-center justify-center gap-3 transition-all duration-200"
             style={{
               borderRadius: "50px",
-              padding: "16px 28px",
+              padding: "14px 20px",
               fontFamily: "'Satoshi', sans-serif",
               fontWeight: 500,
-              fontSize: "16px",
+              fontSize: "clamp(13px, 1.5vw, 16px)",
               color: hoveredBtn === "force" ? "#FFFFFF" : "#e0e0e5",
               background: hoveredBtn === "force" ? "#1a1a28" : "transparent",
             }}
           >
             <Check
-              className="text-gold"
+              className="text-gold shrink-0"
               style={{ width: "20px", height: "20px" }}
               strokeWidth={2.5}
             />
             <span
+              className="whitespace-nowrap"
               style={{
                 background: "linear-gradient(90deg, #C0C0C0 0%, #808080 100%)",
                 WebkitBackgroundClip: "text",
@@ -119,9 +120,17 @@ export function CTA() {
 
           {/* Divider */}
           <div
+            className="hidden sm:block"
             style={{
               width: "1px",
               height: "28px",
+              background: "#2a2a38",
+            }}
+          />
+          <div
+            className="block sm:hidden mx-6"
+            style={{
+              height: "1px",
               background: "#2a2a38",
             }}
           />
@@ -130,19 +139,20 @@ export function CTA() {
           <button
             onMouseEnter={() => setHoveredBtn("contact")}
             onMouseLeave={() => setHoveredBtn(null)}
-            className="flex items-center gap-3 transition-all duration-200"
+            className="flex items-center justify-center gap-3 transition-all duration-200"
             style={{
               borderRadius: "50px",
-              padding: "16px 28px",
+              padding: "14px 20px",
               fontFamily: "'Satoshi', sans-serif",
               fontWeight: 500,
-              fontSize: "16px",
+              fontSize: "clamp(13px, 1.5vw, 16px)",
               color: hoveredBtn === "contact" ? "#FFFFFF" : "#e0e0e5",
               background: hoveredBtn === "contact" ? "#1a1a28" : "transparent",
             }}
           >
             <PhoneMailIcon />
             <span
+              className="whitespace-nowrap"
               style={{
                 background: "linear-gradient(90deg, #C0C0C0 0%, #808080 100%)",
                 WebkitBackgroundClip: "text",
@@ -162,7 +172,7 @@ export function CTA() {
 function PhoneMailIcon() {
   return (
     <svg
-      className="text-gold"
+      className="text-gold shrink-0"
       style={{ width: "22px", height: "22px" }}
       viewBox="0 0 24 24"
       fill="none"

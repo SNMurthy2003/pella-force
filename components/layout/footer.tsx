@@ -7,7 +7,7 @@ import Image from "next/image";
 export function Footer() {
   return (
     <footer
-      className="relative px-6 pt-12 pb-8"
+      className="relative px-4 pt-12 pb-8 sm:px-6"
       style={{
         background: "linear-gradient(180deg, #0a0a0a 0%, #000000 100%)",
         borderTop: "1px solid rgba(0, 150, 200, 0.15)",
@@ -23,7 +23,7 @@ export function Footer() {
 
       <div className="mx-auto max-w-[1370px]">
         {/* Top Row - Logo and Navigation */}
-        <div className="flex justify-between items-start mb-16">
+        <div className="flex flex-col gap-6 mb-10 sm:flex-row sm:justify-between sm:items-start sm:mb-16">
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
@@ -36,7 +36,7 @@ export function Footer() {
           </Link>
 
           {/* Navigation */}
-          <nav className="flex gap-8 text-sm text-zinc-400">
+          <nav className="flex flex-wrap gap-4 text-sm text-zinc-400 sm:gap-8">
             <a href="#about" className="hover:text-white transition-colors">About.</a>
             <a href="#packages" className="hover:text-white transition-colors">Packages.</a>
             <a href="#blog" className="hover:text-white transition-colors">Blog.</a>
@@ -45,7 +45,7 @@ export function Footer() {
         </div>
 
         {/* Main Content Row */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Left Section - Description and Social */}
           <div className="space-y-6">
             <p
@@ -63,7 +63,7 @@ export function Footer() {
             </button>
 
             {/* Social Icons - Vertical Grid */}
-            <div className="pt-8 flex flex-wrap gap-3 max-w-[120px]">
+            <div className="pt-4 sm:pt-8 flex flex-wrap gap-3 max-w-[200px] sm:max-w-[120px]">
               <SocialButton icon={<Twitter size={16} />} />
               <SocialButton icon={<Youtube size={16} />} />
               <SocialButton icon={<Facebook size={16} />} />
@@ -75,7 +75,7 @@ export function Footer() {
           {/* Copyright Section - beside Location */}
           <div className="flex flex-col justify-end pb-2">
             <p className="text-zinc-500 text-xs">
-              © 2025 — Copyright
+              &copy; 2025 — Copyright
             </p>
             <p className="text-zinc-500 text-xs">
               All Rights reserved
@@ -83,7 +83,7 @@ export function Footer() {
           </div>
 
           {/* Middle Section - Contact and Location */}
-          <div className="space-y-6 mt-14">
+          <div className="space-y-6 lg:mt-14">
             <div>
               <h3
                 className="text-white text-base font-medium mb-4"
@@ -112,7 +112,7 @@ export function Footer() {
           </div>
 
           {/* Right Section - Languages */}
-          <div className="flex flex-col items-end">
+          <div className="flex flex-col sm:items-end lg:items-end">
             <div>
               <p
                 className="text-zinc-500 text-sm mb-4"

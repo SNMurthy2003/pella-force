@@ -11,7 +11,7 @@ export function Stats() {
   return (
     <section className="relative px-4 pt-0 pb-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <div className="flex items-center justify-center gap-6">
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <StatCard key={index} value={stat.value} label={stat.label} />
           ))}
@@ -24,9 +24,8 @@ export function Stats() {
 function StatCard({ value, label }: { value: string; label: string }) {
   return (
     <div
-      className="relative"
+      className="relative w-full"
       style={{
-        width: "249px",
         height: "101px",
         borderRadius: "13.7px",
         padding: "1.96px",
@@ -54,12 +53,12 @@ function StatCard({ value, label }: { value: string; label: string }) {
             pointerEvents: "none",
           }}
         />
-        <div className="relative z-10 flex flex-col justify-center h-full px-7">
+        <div className="relative z-10 flex flex-col justify-center h-full px-4 sm:px-7">
           <span
             style={{
               fontFamily: "'Satoshi', sans-serif",
               fontWeight: 700,
-              fontSize: "28px",
+              fontSize: "clamp(22px, 3vw, 28px)",
               lineHeight: "100%",
               letterSpacing: "0%",
               color: "#FFFFFF",
@@ -71,7 +70,7 @@ function StatCard({ value, label }: { value: string; label: string }) {
             style={{
               fontFamily: "'Satoshi', sans-serif",
               fontWeight: 400,
-              fontSize: "16px",
+              fontSize: "clamp(12px, 1.5vw, 16px)",
               lineHeight: "100%",
               marginTop: "8px",
               color: "rgba(255, 255, 255, 0.45)",

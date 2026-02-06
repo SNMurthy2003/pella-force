@@ -167,7 +167,7 @@ function TabSwitcher({
   onTabChange: (tab: "seo" | "force") => void;
 }) {
   return (
-    <div className="flex justify-center gap-4 mb-14">
+    <div className="flex justify-center gap-3 sm:gap-4 mb-14">
       <button
         onClick={() => onTabChange("seo")}
         className="px-8 py-3 rounded-full text-sm font-medium transition-all duration-300"
@@ -430,7 +430,7 @@ export function Pricing() {
         <TabSwitcher activeTab={activeTab} onTabChange={setActiveTab} />
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
           {PRICING_DATA.map((card, index) => (
             <PricingCard key={index} data={card} />
           ))}

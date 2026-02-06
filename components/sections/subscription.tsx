@@ -29,7 +29,7 @@ export function Subscription() {
 
       {/* Background text "CHOOSE YOUR PLAN" - behind price and buttons */}
       <div
-        className="absolute pointer-events-none select-none text-center"
+        className="absolute pointer-events-none select-none text-center hidden md:block"
         style={{
           width: "100%",
           top: "80%",
@@ -37,7 +37,7 @@ export function Subscription() {
           transform: "translate(-50%, -50%)",
           fontFamily: "'Satoshi', sans-serif",
           fontWeight: 300,
-          fontSize: "130px",
+          fontSize: "clamp(60px, 10vw, 130px)",
           lineHeight: "100%",
           letterSpacing: "0.05em",
           textTransform: "uppercase",
@@ -57,11 +57,9 @@ export function Subscription() {
         <h2
           className="mx-auto text-center"
           style={{
-            width: "388px",
-            height: "41px",
             fontFamily: "'Satoshi', sans-serif",
             fontWeight: 500,
-            fontSize: "30px",
+            fontSize: "clamp(22px, 4vw, 30px)",
             lineHeight: "100%",
             letterSpacing: "0%",
             textTransform: "uppercase",
@@ -73,13 +71,13 @@ export function Subscription() {
 
         {/* Description */}
         <div
-          className="mx-auto text-center"
+          className="mx-auto text-center px-4"
           style={{
             maxWidth: "700px",
             marginTop: "16px",
             fontFamily: "'Satoshi', sans-serif",
             fontWeight: 300,
-            fontSize: "18px",
+            fontSize: "clamp(14px, 2vw, 18px)",
             lineHeight: "150%",
             letterSpacing: "0%",
             color: "#878787",
@@ -147,7 +145,7 @@ export function Subscription() {
         </div>
 
         {/* Price */}
-        <div className="mt-24 flex items-baseline justify-center">
+        <div className="mt-16 sm:mt-24 flex items-baseline justify-center">
           <span
             style={{
               fontFamily: "'Satoshi', sans-serif",
@@ -170,11 +168,10 @@ export function Subscription() {
         </div>
 
         {/* Buttons */}
-        <div className="mt-3 flex items-center justify-center gap-3">
+        <div className="mt-3 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
-            className="flex items-center justify-center gap-2 border border-white/20 transition-all duration-300 hover:bg-white/5"
+            className="flex w-full max-w-[160px] items-center justify-center gap-2 border border-white/20 transition-all duration-300 hover:bg-white/5"
             style={{
-              width: "160px",
               height: "36px",
               borderRadius: "6px",
               background: "rgba(0, 0, 0, 0.4)",
@@ -189,9 +186,8 @@ export function Subscription() {
           </button>
 
           <button
-            className="flex items-center justify-center gap-2 transition-all duration-300 hover:opacity-90"
+            className="flex w-full max-w-[160px] items-center justify-center gap-2 transition-all duration-300 hover:opacity-90"
             style={{
-              width: "160px",
               height: "36px",
               borderRadius: "6px",
               background: "linear-gradient(90deg, #F0BA12 0%, #D4AF37 100%)",
